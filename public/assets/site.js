@@ -95,27 +95,38 @@ function enhanceProjects() {
 function enhanceReadingProgress() {
   const bar = document.querySelector('[data-progress]');
   const header = document.querySelector('body.portfolio-page .site-header');
-  if (!bar || !header) return;
+  const main = document.querySelector('.portfolio-page main');
+  if (!bar || !header || !main) return;
 
   const entries = Array.from(header.querySelectorAll('nav a[href^="#"], a.header-contact')).map(link => ({
     link,
     section: document.getElementById(link.hash.slice(1)),
   })).filter(entry => entry.section);
   let frame = 0;
+  let activeSection;
+  let range = 0;
+  let threshold = 0;
+  let needsMeasurement = true;
 
   function update() {
     frame = 0;
-    const range = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = range > 0 ? window.scrollY / range : 0;
+    const scrollY = window.scrollY;
+    if (needsMeasurement) {
+      range = document.documentElement.scrollHeight - window.innerHeight;
+      threshold = header.offsetHeight + Math.min(170, window.innerHeight * 0.24);
+      for (const entry of entries) entry.top = entry.section.getBoundingClientRect().top + scrollY;
+      needsMeasurement = false;
+    }
+    const progress = range > 0 ? scrollY / range : 0;
     bar.style.setProperty('--progress', Math.min(1, Math.max(progress, 0)));
 
-    const threshold = header.offsetHeight + Math.min(170, window.innerHeight * 0.24);
     let active;
-    for (const { section } of entries) {
-      if (section.getBoundingClientRect().top <= threshold) active = section;
+    for (const { section, top } of entries) {
+      if (top <= scrollY + threshold) active = section;
     }
     if (progress > 0.98) active = entries.at(-1)?.section;
-
+    if (active === activeSection) return;
+    activeSection = active;
     for (const { link, section } of entries) {
       if (section === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -125,30 +136,17 @@ function enhanceReadingProgress() {
   function queueUpdate() {
     if (!frame) frame = requestAnimationFrame(update);
   }
-  window.addEventListener('scroll', queueUpdate, { passive: true });
-  window.addEventListener('resize', queueUpdate);
-  document.addEventListener('toggle', queueUpdate, true);
-  document.querySelector('[data-project-filters]')?.addEventListener('click', queueUpdate);
-  document.fonts?.ready.then(queueUpdate);
-  queueUpdate();
-}
-
-function enhanceArtwork() {
-  if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
-
-  for (const art of document.querySelectorAll('[data-project-art]')) {
-    art.addEventListener('pointermove', event => {
-      const bounds = art.getBoundingClientRect();
-      const x = Math.round((event.clientX - bounds.left) / bounds.width * 100);
-      const y = Math.round((event.clientY - bounds.top) / bounds.height * 100);
-      art.style.setProperty('--glow-x', `${x}%`);
-      art.style.setProperty('--glow-y', `${y}%`);
-    }, { passive: true });
-    art.addEventListener('pointerleave', () => {
-      art.style.removeProperty('--glow-x');
-      art.style.removeProperty('--glow-y');
-    });
+  function queueMeasurement() {
+    needsMeasurement = true;
+    queueUpdate();
   }
+  window.addEventListener('scroll', queueUpdate, { passive: true });
+  window.addEventListener('resize', queueMeasurement);
+  window.addEventListener('pageshow', queueMeasurement);
+  main.addEventListener('toggle', queueMeasurement, true);
+  document.querySelector('[data-project-filters]')?.addEventListener('click', queueMeasurement);
+  document.fonts?.ready.then(queueMeasurement);
+  queueMeasurement();
 }
 
 function openLinkedExpertise() {
@@ -173,5 +171,4 @@ function openLinkedExpertise() {
 preserveLanguageAnchors();
 enhanceProjects();
 enhanceReadingProgress();
-enhanceArtwork();
 openLinkedExpertise();

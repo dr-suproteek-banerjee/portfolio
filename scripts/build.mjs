@@ -8,8 +8,8 @@ import { interfaceCopy } from '../content/interface.mjs';
 const root = new URL('../', import.meta.url);
 const out = new URL('dist/', root);
 const locales = [
-  { tag: 'en', path: '', label: 'English', japaneseLabel: '英語', themeColor: '#101b35', ogLocale: 'en_US', copy: en, resume: resumeEn },
-  { tag: 'ja', path: 'ja/', label: 'Japanese', japaneseLabel: '日本語', themeColor: '#fff5f5', ogLocale: 'ja_JP', copy: ja, resume: resumeJa },
+  { tag: 'en', path: '', label: 'English', japaneseLabel: '英語', city: 'nyc', themeColor: '#e9eef4', ogLocale: 'en_US', copy: en, resume: resumeEn },
+  { tag: 'ja', path: 'ja/', label: 'Japanese', japaneseLabel: '日本語', city: 'tokyo', themeColor: '#f0e7eb', ogLocale: 'ja_JP', copy: ja, resume: resumeJa },
 ];
 
 const name = 'Dr. Suproteek Banerjee';
@@ -102,6 +102,19 @@ function resumeFile(locale) {
 
 function blossom(className) {
   return `<span class="blossom ${className}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
+}
+
+function cityArtwork(locale, assets, resume = false) {
+  const file = `${assets}skyline-${locale.city}`;
+  const sizes = resume ? '(max-width: 760px) 92vw, 720px' : '100vw';
+  return `<div class="city-scene city-scene--${locale.city}" aria-hidden="true">
+        <img src="${file}-800.webp" srcset="${file}-800.webp 800w, ${file}-1440.webp 1440w" sizes="${sizes}" width="1440" height="960" alt="" decoding="async" fetchpriority="low">
+      </div>`;
+}
+
+function alternatePrefetch(locale, prefix, suffix = '') {
+  const alternate = locales.find(other => other !== locale);
+  return `<link rel="prefetch" href="${prefix}${alternate.path}${suffix}">`;
 }
 
 function languagePicker(locale, prefix, resume = false) {
@@ -208,6 +221,9 @@ function render(locale, origin) {
   <meta property="og:image:alt" content="${escape(t.portrait)}">
   <link rel="canonical" href="${escape(page)}">` : ''}
   ${alternates(prefix, origin)}
+  ${alternatePrefetch(locale, prefix)}
+  <link rel="preload" href="${assets}inter-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="${assets}editorial-italic.woff" as="font" type="font/woff" crossorigin>
   <link rel="icon" type="image/png" href="${assets}icon.png">
   <link rel="stylesheet" href="${assets}styles.css">
   <script src="${assets}site.js" defer></script>
@@ -233,25 +249,28 @@ function render(locale, origin) {
     <div class="reading-progress" data-progress aria-hidden="true"></div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero shell" aria-labelledby="profile-name">
-      <div class="hero-copy">
-        <p class="eyebrow hero-role">${escape(t.role)}</p>
-        <h1 id="profile-name">${nameMarkup}</h1>
-        <p class="hero-intro">${escape(t.intro)}</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">${escape(t.workCta)}</a>
-          <a class="button button-secondary" href="resume/">${icons.document}${escape(t.resumeCta)}</a>
+    <section class="hero-stage" aria-labelledby="profile-name">
+      ${cityArtwork(locale, assets)}
+      <div class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow hero-role">${escape(t.role)}</p>
+          <h1 id="profile-name">${nameMarkup}</h1>
+          <p class="hero-intro">${escape(t.intro)}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">${escape(t.workCta)}</a>
+            <a class="button button-secondary" href="resume/">${icons.document}${escape(t.resumeCta)}</a>
+          </div>
+          <p class="hero-location">${icons.pin}${escape(t.location)}</p>
         </div>
-        <p class="hero-location">${icons.pin}${escape(t.location)}</p>
-      </div>
-      <div class="portrait-wrap">
-        <figure class="portrait">
-          <img src="${assets}portrait.webp" srcset="${assets}portrait-small.webp 480w, ${assets}portrait.webp 900w" sizes="(max-width: 760px) 90vw, 515px" width="900" height="900" fetchpriority="high" alt="${escape(t.portrait)}">
-        </figure>
-        ${tag === 'ja' ? `<div class="portrait-blossoms" aria-hidden="true">
-          ${blossom('portrait-blossom-one')}${blossom('portrait-blossom-two')}${blossom('portrait-blossom-three')}
-          <span class="sakura-petal petal-one"></span><span class="sakura-petal petal-two"></span><span class="sakura-petal petal-three"></span>
-        </div>` : ''}
+        <div class="portrait-wrap">
+          <figure class="portrait">
+            <img src="${assets}portrait.webp" srcset="${assets}portrait-small.webp 480w, ${assets}portrait.webp 900w" sizes="(max-width: 760px) 90vw, 515px" width="900" height="900" fetchpriority="high" alt="${escape(t.portrait)}">
+          </figure>
+          ${tag === 'ja' ? `<div class="portrait-blossoms" aria-hidden="true">
+            ${blossom('portrait-blossom-one')}${blossom('portrait-blossom-two')}${blossom('portrait-blossom-three')}
+            <span class="sakura-petal petal-one"></span><span class="sakura-petal petal-two"></span><span class="sakura-petal petal-three"></span>
+          </div>` : ''}
+        </div>
       </div>
     </section>
     <div class="focus-wrap">
@@ -390,6 +409,7 @@ function renderResume(locale, origin) {
   <meta name="description" content="${escape(cv.summary)}">
   ${origin ? `<link rel="canonical" href="${escape(origin)}/${path}resume/">` : ''}
   ${alternates(prefix, origin, 'resume/')}
+  ${alternatePrefetch(locale, prefix, 'resume/')}
   <link rel="icon" type="image/png" href="${assets}icon.png">
   <link rel="stylesheet" href="${assets}styles.css">
   <link rel="stylesheet" href="${assets}resume.css">
@@ -408,6 +428,7 @@ function renderResume(locale, origin) {
   </header>
   <main class="shell resume-main" id="main" tabindex="-1">
     <section class="cv-hero" aria-labelledby="cv-title">
+      ${cityArtwork(locale, assets, true)}
       <div>
         <p class="eyebrow">${escape(t.role)}</p>
         <h1 id="cv-title">${escape(cv.title)}</h1>

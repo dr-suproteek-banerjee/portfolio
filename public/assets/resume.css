@@ -12,33 +12,15 @@
   letter-spacing: -.065em;
 }
 .cv-hero h1:lang(ja) { letter-spacing: .025em; line-height: 1.14; }
-.cv-language-nav {
+.cv-language-note {
   margin: 1.6rem 0 1.5rem;
-  padding: .95rem 1.2rem;
+  padding: .85rem 1.12rem;
+  color: var(--quiet);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: .75rem;
-  background: var(--surface);
-}
-.cv-language-nav > div { display: flex; gap: .4rem 1.05rem; align-items: center; flex-wrap: wrap; }
-.cv-language-nav h2 { color: var(--text); font-size: .875rem; letter-spacing: 0; margin: 0; }
-.cv-language-nav ul { display: flex; flex-wrap: wrap; gap: .35rem; }
-.cv-language-nav li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: .2rem .65rem;
   font-size: .875rem;
-  color: var(--body);
-  text-decoration: none;
-  border: 1px solid transparent;
-  border-radius: .38rem;
 }
-.cv-language-nav li a:hover, .cv-language-nav li a[aria-current] {
-  border-color: var(--border-strong);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-.cv-language-nav p { color: var(--quiet); font-size: .875rem; margin-top: .35rem; }
 .cv-document {
   padding: clamp(1.1rem, 4.8vw, 3.25rem);
   background: var(--surface);
@@ -80,12 +62,11 @@
 .cv-list li + li { margin-top: .24rem; }
 
 @media (max-width: 600px) {
-  .cv-header .brand-name { display: none; }
+  .cv-header { grid-template-columns: 1fr auto; }
+  .cv-home { display: none; }
   .cv-hero { align-items: start; flex-direction: column; }
   .cv-hero .button { min-height: 2.9rem; }
   .cv-skills { grid-template-columns: 1fr; }
-  .cv-language-nav { padding: .85rem; }
-  .cv-language-nav li a { padding-inline: .52rem; }
 }
 
 @page { size: A4; margin: 12mm 14mm; }
@@ -94,7 +75,7 @@
   *, *::before, *::after { box-shadow: none !important; }
   .resume-page { color: #1a2030; background: white; font-size: 9.75pt; line-height: 1.30; }
   .resume-page .site-header, .resume-page .site-footer, .resume-page .skip,
-  .cv-hero, .cv-language-nav { display: none !important; }
+  .cv-hero, .cv-language-note { display: none !important; }
   .resume-main, .cv-document { background: none; border: 0; width: auto; max-width: none; margin: 0; padding: 0; }
   .cv-profile { border-color: #b8a6df; padding-bottom: 6pt; margin-bottom: 10pt; }
   .cv-profile h2 { font-size: 24pt; line-height: 1.1; letter-spacing: -.035em; margin: 0 0 3pt; }

@@ -1,6 +1,6 @@
 export default {
   title: 'Résumé', portfolio: 'Portfolio', download: 'Download résumé PDF',
-  formats: 'Résumé languages', proficiency: 'Personal language proficiency',
+  proficiency: 'Personal language proficiency',
   languageNote: 'Choose English or Japanese to view the résumé and download the original PDF in that language. Language proficiency is listed separately below.',
   sections: ['Professional summary', 'Technical skills', 'Professional experience', 'Selected projects', 'Education & honours', 'Certifications', 'Independent research'],
   summary: 'Software engineer with experience in applied AI and machine learning, full-stack development, data engineering, cloud infrastructure and cybersecurity. My background includes engineering internships at Google, Microsoft and Goldman Sachs, digital forensics, and technical leadership on founder-led products. I build REST APIs, microservices, data pipelines and reproducible ML workflows. My independent research focuses on quantum computing and post-quantum cryptography.',

@@ -1,6 +1,6 @@
 # Dr. Suproteek Banerjee · Portfolio and résumé
 
-A static portfolio and web résumé in English and Japanese, with English as the default. Each résumé page links to the original PDF for that language. The language menu and PDF downloads work without JavaScript or an account.
+A static portfolio and web résumé in English and Japanese, with English as the default. Each résumé page links to the original PDF for that language. The language buttons and PDF downloads work without JavaScript or an account.
 
 ## Local development
 

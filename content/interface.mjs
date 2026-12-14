@@ -1,7 +1,7 @@
 export const interfaceCopy = {
   en: {
     filters: 'Filter projects', all: 'All projects', study: 'View case study', close: 'Close case study',
-    previous: 'Previous project', next: 'Next project', appearance: 'Color theme', dark: 'Dark', light: 'Light',
+    previous: 'Previous project', next: 'Next project',
     expertise: "Areas of expertise",
     disciplines: [
       "I design full-stack applications and APIs, with experience across backend services, data models and user interfaces.",
@@ -13,7 +13,7 @@ export const interfaceCopy = {
   },
   ja: {
     filters: 'プロジェクトを絞り込む', all: 'すべてのプロジェクト', study: 'プロジェクトの詳細', close: '詳細を閉じる',
-    previous: '前のプロジェクト', next: '次のプロジェクト', appearance: '配色テーマ', dark: 'ダーク', light: 'ライト',
+    previous: '前のプロジェクト', next: '次のプロジェクト',
     expertise: "専門分野",
     disciplines: [
       "バックエンド、データモデル、ユーザーインターフェースを含むフルスタックアプリケーションとAPIを設計します。",

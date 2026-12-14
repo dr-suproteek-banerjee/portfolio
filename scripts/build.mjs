@@ -8,8 +8,8 @@ import { interfaceCopy } from '../content/interface.mjs';
 const root = new URL('../', import.meta.url);
 const out = new URL('dist/', root);
 const locales = [
-  { tag: 'en', path: '', label: 'English', ogLocale: 'en_US', copy: en, resume: resumeEn },
-  { tag: 'ja', path: 'ja/', label: '日本語', ogLocale: 'ja_JP', copy: ja, resume: resumeJa },
+  { tag: 'en', path: '', label: 'English', japaneseLabel: '英語', themeColor: '#101b35', ogLocale: 'en_US', copy: en, resume: resumeEn },
+  { tag: 'ja', path: 'ja/', label: 'Japanese', japaneseLabel: '日本語', themeColor: '#fff5f5', ogLocale: 'ja_JP', copy: ja, resume: resumeJa },
 ];
 
 const name = 'Dr. Suproteek Banerjee';
@@ -48,7 +48,6 @@ const locations = {
 };
 const present = { en: 'Present', ja: '現在' };
 const icons = {
-  globe: '<i class="icon globe" aria-hidden="true"></i>',
   document: '<i class="icon document" aria-hidden="true"></i>',
   external: '<i class="icon external" aria-hidden="true"></i>',
   pin: '<i class="icon pin" aria-hidden="true"></i>',
@@ -101,25 +100,24 @@ function resumeFile(locale) {
   return `suproteek-banerjee-${locale.tag.toLowerCase()}.pdf`;
 }
 
-function localeLinks(locale, prefix, resume = false) {
-  return locales.map(other => {
-    const current = other.tag === locale.tag ? ' aria-current="page"' : '';
-    const suffix = resume ? 'resume/' : '';
-    return `<li><a href="${prefix}${other.path}${suffix}" lang="${other.tag}" hreflang="${other.tag}" data-language${current}>${other.label}</a></li>`;
-  }).join('');
+function blossom(className) {
+  return `<span class="blossom ${className}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
 }
 
 function languagePicker(locale, prefix, resume = false) {
-  const { copy: t, tag, label } = locale;
-  return `<details class="language-switch">
-          <summary aria-label="${escape(t.language)} · ${escape(label)}">${icons.globe}<span lang="${tag}">${escape(label)}</span><i class="chevron" aria-hidden="true"></i></summary>
-          <ul>${localeLinks(locale, prefix, resume)}</ul>
-        </details>`;
-}
+  const suffix = resume ? 'resume/' : '';
+  const links = locales.map(other => {
+    const current = other.tag === locale.tag ? ' aria-current="page"' : '';
+    const mark = other.tag === 'ja' ? blossom('language-blossom') : '<span class="language-stripes" aria-hidden="true"></span>';
+    return `<li>
+          <a class="language-button" href="${prefix}${other.path}${suffix}" hreflang="${other.tag}" data-language${current}>
+            ${mark}
+            <span class="language-label"><strong lang="en">${other.label}</strong><span lang="ja">${other.japaneseLabel}</span></span>
+          </a>
+        </li>`;
+  }).join('\n');
 
-function themeToggle(tag) {
-  const { appearance, dark, light } = interfaceCopy[tag];
-  return `<button class="theme-toggle" type="button" data-theme-toggle data-dark="${escape(dark)}" data-light="${escape(light)}" aria-label="${escape(appearance)}" aria-pressed="false" aria-describedby="theme-status" hidden><span class="theme-symbol" aria-hidden="true"></span><span class="sr-only" id="theme-status" data-theme-status></span></button>`;
+  return `<nav class="language-picker" aria-label="${escape(locale.copy.language)}"><ul>${links}</ul></nav>`;
 }
 
 function alternates(prefix, origin, suffix = '') {
@@ -198,7 +196,7 @@ function render(locale, origin) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141210">
+  <meta name="theme-color" content="${locale.themeColor}">
   <title>${escape(t.title)}</title>
   <meta name="description" content="${escape(t.description)}">
   <meta property="og:type" content="website">
@@ -211,7 +209,6 @@ function render(locale, origin) {
   <link rel="canonical" href="${escape(page)}">` : ''}
   ${alternates(prefix, origin)}
   <link rel="icon" type="image/png" href="${assets}icon.png">
-  <script src="${assets}appearance.js"></script>
   <link rel="stylesheet" href="${assets}styles.css">
   <script src="${assets}site.js" defer></script>
 </head>
@@ -230,7 +227,6 @@ function render(locale, origin) {
       </nav>
       <div class="header-actions">
         ${languagePicker(locale, prefix)}
-        ${themeToggle(tag)}
         <a class="header-contact" href="#contact">${escape(t.contact)}</a>
       </div>
     </div>
@@ -252,6 +248,10 @@ function render(locale, origin) {
         <figure class="portrait">
           <img src="${assets}portrait.webp" srcset="${assets}portrait-small.webp 480w, ${assets}portrait.webp 900w" sizes="(max-width: 760px) 90vw, 515px" width="900" height="900" fetchpriority="high" alt="${escape(t.portrait)}">
         </figure>
+        ${tag === 'ja' ? `<div class="portrait-blossoms" aria-hidden="true">
+          ${blossom('portrait-blossom-one')}${blossom('portrait-blossom-two')}${blossom('portrait-blossom-three')}
+          <span class="sakura-petal petal-one"></span><span class="sakura-petal petal-two"></span><span class="sakura-petal petal-three"></span>
+        </div>` : ''}
       </div>
     </section>
     <div class="focus-wrap">
@@ -385,13 +385,12 @@ function renderResume(locale, origin) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141210">
+  <meta name="theme-color" content="${locale.themeColor}">
   <title>${escape(pageTitle)}</title>
   <meta name="description" content="${escape(cv.summary)}">
   ${origin ? `<link rel="canonical" href="${escape(origin)}/${path}resume/">` : ''}
   ${alternates(prefix, origin, 'resume/')}
   <link rel="icon" type="image/png" href="${assets}icon.png">
-  <script src="${assets}appearance.js"></script>
   <link rel="stylesheet" href="${assets}styles.css">
   <link rel="stylesheet" href="${assets}resume.css">
   <script src="${assets}site.js" defer></script>
@@ -404,7 +403,7 @@ function renderResume(locale, origin) {
         <span class="brand-mark" aria-hidden="true">SB</span><span class="brand-name">Suproteek Banerjee</span>
       </a>
       <a class="cv-home" href="${prefix}${path}">${escape(cv.portfolio)}</a>
-      <div class="header-actions">${languagePicker(locale, prefix, true)}${themeToggle(tag)}</div>
+      <div class="header-actions">${languagePicker(locale, prefix, true)}</div>
     </div>
   </header>
   <main class="shell resume-main" id="main" tabindex="-1">
@@ -415,10 +414,7 @@ function renderResume(locale, origin) {
       </div>
       <a class="button button-primary" data-pdf-download href="${prefix}resumes/${resumeFile(locale)}" hreflang="${tag}" type="application/pdf" download>${icons.document}${escape(cv.download)}</a>
     </section>
-    <nav class="cv-language-nav" aria-label="${escape(cv.formats)}">
-      <div><h2>${escape(cv.formats)}</h2><ul>${localeLinks(locale, prefix, true)}</ul></div>
-      <p>${escape(cv.languageNote)}</p>
-    </nav>
+    <p class="cv-language-note">${escape(cv.languageNote)}</p>
     <article class="cv-document">
       <header class="cv-profile">
         <h2 lang="en">${name}</h2>

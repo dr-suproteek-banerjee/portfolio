@@ -1,55 +1,9 @@
-function enhanceLanguageMenu() {
-  const menu = document.querySelector('.language-switch');
-  const summary = menu?.querySelector('summary');
-  if (!menu || !summary) return;
-
-  document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) menu.open = false;
-  });
-
-  menu.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    event.preventDefault();
-    menu.open = false;
-    summary.focus();
-  });
-
-  for (const link of menu.querySelectorAll('[data-language]')) {
+function preserveLanguageAnchors() {
+  for (const link of document.querySelectorAll('.language-picker [data-language]')) {
     link.addEventListener('click', () => {
       link.hash = window.location.hash;
     });
   }
-}
-
-function enhanceTheme() {
-  const toggle = document.querySelector('[data-theme-toggle]');
-  if (!toggle) return;
-
-  const root = document.documentElement;
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  const status = toggle.querySelector('[data-theme-status]');
-  const label = toggle.getAttribute('aria-label');
-
-  function reflectTheme(theme) {
-    root.dataset.theme = theme;
-    const description = toggle.dataset[theme];
-    status.textContent = description;
-    toggle.setAttribute('aria-pressed', String(theme === 'light'));
-    toggle.title = `${label} · ${description}`;
-    themeColor?.setAttribute('content', theme === 'light' ? '#f7f1e9' : '#141210');
-  }
-
-  reflectTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    reflectTheme(theme);
-    try {
-      localStorage.setItem('portfolio-theme', theme);
-    } catch {
-      // A session can still switch themes without storage.
-    }
-  });
 }
 
 function enhanceProjects() {
@@ -216,8 +170,7 @@ function openLinkedExpertise() {
   reveal(window.location.hash);
 }
 
-enhanceLanguageMenu();
-enhanceTheme();
+preserveLanguageAnchors();
 enhanceProjects();
 enhanceReadingProgress();
 enhanceArtwork();

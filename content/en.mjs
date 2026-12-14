@@ -34,16 +34,81 @@ export default {
       detail: 'The public prototype uses a React interface and an Express API. It demonstrates financial workflows with synthetic data and simulates AI and blockchain behavior.',
     },
   ],
-  experienceLabel: 'Career', experienceTitle: 'Experience',
-  experienceIntro: 'Product leadership, software engineering and digital forensics.',
-  jobs: [
-    ['Co-founder · CTO to COO', 'Led the architecture, authentication and cloud deployment of a student collaboration platform. Now coordinates work across engineering, design and product.'],
-    ['Founder & Technical Lead', 'Designed the platform architecture and led backend, AI and cloud development.'],
-    ['Digital Forensics Analyst', 'Supported incident response, threat and vulnerability management, and digital forensics investigations.'],
-    ['Financial Software Engineering Intern', 'Built and supported financial applications in a regulated environment.'],
-    ['Systems Engineering Intern', 'Supported production systems and distributed infrastructure.'],
-    ['Software Engineering Intern', 'Contributed to production engineering work in Python.'],
-  ],
+  experienceLabel: 'Career', experienceTitle: 'Work experience',
+  experienceIntro: 'Digital forensics, campus technology and operations, and engineering internships across software, systems and financial applications.',
+  venturesTitle: 'Entrepreneurial experience',
+  venturesIntro: 'Two ventures where I’ve shaped product direction and led technical development.',
+  developmentTitle: 'Professional development',
+  career: {
+    uicSummary: 'Production, control desk and campus technology',
+    digitalForensics: {
+      title: 'Digital Forensics Analyst',
+      paragraphs: [
+        'Supported incident response and threat and vulnerability management in a federal cybersecurity operations environment.',
+        'Applied digital forensics methods to support investigative work and infrastructure security, using an evidence-based approach to understand security events.',
+      ],
+    },
+    productionManager: {
+      title: 'Production Manager',
+      paragraphs: [
+        'Supported production operations on campus. The role called for clear communication about priorities and careful analysis of operational needs.',
+      ],
+    },
+    controlDeskManager: {
+      title: 'Control Desk Manager',
+      paragraphs: [
+        'Managed the control desk on-site at the university. Day-to-day desk operations drew on communication and analytical judgment to keep priorities clear.',
+      ],
+    },
+    technicalSpecialist: {
+      title: 'Technical Specialist',
+      paragraphs: [
+        'Worked on-site in campus technology support and applied React.js in the role. The position combined frontend development with communicating about technical issues.',
+      ],
+    },
+    financialIntern: {
+      title: 'Financial Software Engineer Intern',
+      paragraphs: [
+        'Built and supported financial applications in a part-time, remote internship with Goldman Sachs in Tokyo.',
+        'Applied software engineering practices to financial systems in a regulated environment where reliability was a day-to-day concern.',
+      ],
+    },
+    systemIntern: {
+      title: 'System Engineering Intern',
+      paragraphs: [
+        'Supported systems engineering across distributed infrastructure in a part-time, remote internship with Microsoft in Tokyo.',
+        'Worked with colleagues across engineering functions to support production systems.',
+      ],
+    },
+    softwareIntern: {
+      title: 'Software Engineer Intern',
+      paragraphs: [
+        'Contributed to production software development using Python during a part-time, remote internship with Google in New York.',
+        'Collaborated with engineering colleagues on development tasks in a large-scale production environment.',
+      ],
+    },
+    campusLink: {
+      title: 'Co-founder and COO · Former CTO',
+      paragraphs: [
+        'Designed and built a full-stack platform for student collaboration. As CTO, I led backend architecture, database design, authentication and cloud deployment.',
+        'As COO, I coordinate work across engineering, design and product and translate product priorities into plans those teams can execute together.',
+      ],
+    },
+    oneFourthFinance: {
+      title: 'Founder and Technical Lead',
+      paragraphs: [
+        'Founded One Fourth Finance and led the design of a fintech platform for credit-risk analysis, digital payments and financial analytics. The architecture brings together REST APIs, microservices, real-time data pipelines and AI-assisted decision tools.',
+        'I lead the technical roadmap and guide contributors on secure backend development, reliability and observability. The public project demonstrates the financial workflows using synthetic data.',
+      ],
+    },
+    development: {
+      title: 'Career break',
+      paragraphs: [
+        'I’m using this period to prepare for a long-term engineering career in Japan. I study Japanese, learn about Japan’s technology industry and build projects in backend development, AI and cloud computing.',
+        'I continue independent research in quantum computing and computational sciences. During this period, I completed my B.S. in Cybersecurity and received an honorary doctorate in recognition of my independent research.',
+      ],
+    },
+  },
   aboutLabel: 'Background', aboutTitle: 'Education & research',
   aboutIntro: 'My research explores quantum computing and post-quantum cryptography, with an emphasis on fault tolerance and efficient cryptographic designs.',
   degree: 'B.S. in Cybersecurity', degreeMeta: 'Purdue University Global · December 2026 · GPA 3.97',

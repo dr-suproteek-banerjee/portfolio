@@ -75,11 +75,14 @@
 .cv-skills dd { margin: .1rem 0 0; }
 .cv-skills dt, .cv-entry h3 { font-weight: 700; }
 .cv-entry h3 { font-size: 1rem; line-height: 1.4; text-wrap: unset; }
+.cv-position { color: var(--text); font-size: .96rem; margin: .42rem 0 .16rem; }
 .cv-entry-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .12rem .7rem; align-items: baseline; }
 .cv-entry-heading > span, .cv-meta, .cv-entry p.cv-meta { color: var(--quiet); font-size: .875rem; }
 .cv-entry p, .cv-entry .cv-meta { margin-top: .12rem; }
+.cv-entry p + p { margin-top: .42rem; }
 .cv-entry .cv-project-detail { margin-top: .22rem; }
 .cv-entry + .cv-entry { border-top: 1px solid var(--border); padding-top: .58rem; margin-top: .58rem; }
+.cv-development p:first-of-type { margin-top: .42rem; }
 .cv-list { padding-left: 1.15rem; list-style: disc; margin-top: .35rem; }
 .cv-list li + li { margin-top: .24rem; }
 
@@ -111,6 +114,9 @@
   .cv-skills dd { margin: 0; }
   .cv-entry, .cv-skills > div, .cv-list li { break-inside: avoid; }
   .cv-entry h3 { font-size: 10pt; font-weight: 700; }
+  .cv-position, .role-heading h4 { font-size: 9.75pt; }
+  .cv-position, .role-heading { break-after: avoid; }
+  .role-entry { break-inside: avoid; }
   .cv-entry h3 a { color: #322763; }
   .cv-entry-heading > span, .cv-meta, .cv-entry p.cv-meta { color: #4b5263; font-size: 8.75pt; }
   .cv-entry p, .cv-entry .cv-meta { margin-top: 1pt; }

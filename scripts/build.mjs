@@ -21,16 +21,42 @@ const projects = [
   { name: 'JinzaIQ', repo: 'JinzaIQ', theme: 'career', stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Vercel'] },
   { name: 'One Fourth Finance', repo: 'one-fourth-finance', theme: 'finance', stack: ['React', 'Vite', 'Node.js', 'Express'] },
 ];
-const jobs = [
-  { organization: 'Campus Link', start: '2025-07' },
-  { organization: 'One Fourth Finance', start: '2024-08' },
-  { organization: 'CISA', resumeOrganization: 'Cybersecurity and Infrastructure Security Agency (CISA)', start: '2024-02', end: '2025-12', city: 'chicago', mode: 'partTime' },
-  { organization: 'Goldman Sachs', start: '2023-01', end: '2023-11', city: 'tokyo', mode: 'remote' },
-  { organization: 'University of Illinois Chicago', start: '2023-01', end: '2023-10', city: 'chicago', mode: 'campus' },
-  { organization: 'Microsoft', start: '2022-02', end: '2022-12', city: 'tokyo', mode: 'remote' },
-  { organization: 'Google', start: '2021-05', end: '2021-10', city: 'newYork', mode: 'remote' },
+const employers = [
+  {
+    id: 'cisa', organization: 'Cybersecurity and Infrastructure Security Agency (CISA)',
+    start: '2024-02', end: '2025-12', city: 'chicago', workplace: 'onSite',
+    roles: [{ key: 'digitalForensics' }],
+  },
+  {
+    id: 'uic', organization: 'University of Illinois Chicago',
+    start: '2023-01', end: '2023-12', city: 'chicago', summary: 'uicSummary',
+    roles: [
+      { key: 'productionManager', start: '2023-09', end: '2023-12' },
+      { key: 'controlDeskManager', start: '2023-01', end: '2023-12', workplace: 'onSite' },
+      { key: 'technicalSpecialist', start: '2023-01', end: '2023-10', workplace: 'onSite' },
+    ],
+  },
+  {
+    id: 'goldman-sachs', organization: 'Goldman Sachs',
+    start: '2023-01', end: '2023-11', city: 'tokyo', workplace: 'remote',
+    roles: [{ key: 'financialIntern' }],
+  },
+  {
+    id: 'microsoft', organization: 'Microsoft',
+    start: '2022-02', end: '2022-12', city: 'tokyo', workplace: 'remote',
+    roles: [{ key: 'systemIntern' }],
+  },
+  {
+    id: 'google', organization: 'Google',
+    start: '2021-05', end: '2021-10', city: 'newYork', workplace: 'remote',
+    roles: [{ key: 'softwareIntern' }],
+  },
 ];
-const jobsOnHome = jobs.filter(job => job.mode !== 'campus');
+const ventures = [
+  { id: 'campus-link', organization: 'Campus Link', key: 'campusLink', start: '2025-07' },
+  { id: 'one-fourth-finance', organization: 'One Fourth Finance', key: 'oneFourthFinance', start: '2024-08' },
+];
+const development = { key: 'development', start: '2026-01', city: 'india' };
 const certificates = [
   ['HackerRank', '2024–2026'], ['HackerRank', '2024'], ['University of Michigan', '2025'],
   ['Google', '2023'], ['Google', '2022'],
@@ -43,8 +69,8 @@ const expertise = [
   { id: 'quantum', tools: [], target: 'about', label: 2 },
 ];
 const locations = {
-  en: { chicago: 'Chicago, USA', tokyo: 'Tokyo, Japan', newYork: 'New York, USA', partTime: 'Part-time', remote: 'Remote', campus: 'Part-time, on-site' },
-  ja: { chicago: '米国・シカゴ', tokyo: '日本・東京', newYork: '米国・ニューヨーク', partTime: 'パートタイム', remote: 'リモート', campus: 'パートタイム・出社' },
+  en: { chicago: 'Chicago, Illinois, USA', tokyo: 'Tokyo, Japan', newYork: 'New York, USA', india: 'India', partTime: 'Part-time', remote: 'Remote', onSite: 'On-site' },
+  ja: { chicago: '米国イリノイ州シカゴ', tokyo: '日本・東京', newYork: '米国・ニューヨーク', india: 'インド', partTime: 'パートタイム', remote: 'リモート', onSite: '現地勤務' },
 };
 const present = { en: 'Present', ja: '現在' };
 const icons = {
@@ -94,6 +120,27 @@ function formatDate(value, tag) {
 function dates(job, tag) {
   const time = value => `<time datetime="${value}">${escape(formatDate(value, tag))}</time>`;
   return `${time(job.start)} – ${job.end ? time(job.end) : present[tag]}`;
+}
+
+function careerParagraphs(role) {
+  return role.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('');
+}
+
+function employerContext(employer, tag) {
+  const labels = locations[tag];
+  return ['partTime', employer.city, employer.workplace].filter(Boolean).map(key => labels[key]).join(' · ');
+}
+
+function renderRoleList(employer, locale, heading) {
+  const { tag, copy: t } = locale;
+  return `<ul class="role-list">
+    ${employer.roles.map(role => `<li class="role-entry" data-role="${role.key}">
+      <div class="role-heading"><${heading}>${escape(t.career[role.key].title)}</${heading}>
+        <span class="career-date">${dates(role, tag)}${role.workplace ? ` · ${escape(locations[tag][role.workplace])}` : ''}</span>
+      </div>
+      ${careerParagraphs(t.career[role.key])}
+    </li>`).join('\n')}
+  </ul>`;
 }
 
 function resumeFile(locale) {
@@ -180,19 +227,29 @@ function render(locale, origin) {
           </div>
         </article>`;
   }).join('\n        ');
-  const experience = jobsOnHome.map((job, index) => {
-    const [position, description] = t.jobs[index];
-    return `<li class="experience-row">
+  const experience = employers.map((employer, index) => {
+    const [role] = employer.roles;
+    const title = employer.summary ? t.career[employer.summary] : t.career[role.key].title;
+    return `<li class="experience-row" data-employer="${employer.id}">
           <details class="career-record" name="career"${index === 0 ? ' open' : ''}>
             <summary>
-              <span class="career-role"><strong>${escape(job.organization)}</strong><span>${escape(position)}</span></span>
-              <span class="career-date">${dates(job, tag)}</span>
+              <span class="career-role"><strong>${escape(employer.organization)}</strong><span>${escape(title)}</span></span>
+              <span class="career-date">${dates(employer, tag)}</span>
               <span class="career-indicator" aria-hidden="true"></span>
             </summary>
-            <p>${escape(description)}</p>
+            <div class="career-details">
+              <p class="career-context">${escape(employerContext(employer, tag))}</p>
+              ${employer.roles.length > 1 ? renderRoleList(employer, locale, 'h3') : careerParagraphs(t.career[role.key])}
+            </div>
           </details>
         </li>`;
   }).join('\n        ');
+  const ventureCards = ventures.map(venture => `<article class="venture-card" data-venture="${venture.id}">
+        <p class="career-date">${dates(venture, tag)}</p>
+        <h3>${escape(venture.organization)}</h3>
+        <p class="venture-position">${escape(t.career[venture.key].title)}</p>
+        <div class="career-description">${careerParagraphs(t.career[venture.key])}</div>
+      </article>`).join('\n');
   const expertiseList = expertise.map(({ id, tools, target, label }, index) => `<li>
           <details class="expertise-record" id="field-${id}" name="expertise"${index === 0 ? ' open' : ''}>
             <summary>${escape(t.focus[index])}<span class="career-indicator" aria-hidden="true"></span></summary>
@@ -300,9 +357,28 @@ function render(locale, origin) {
         <div><p class="eyebrow">${escape(t.experienceLabel)}</p><h2 id="experience-title">${escape(t.experienceTitle)}</h2></div>
         <p>${escape(t.experienceIntro)}</p>
       </div>
+      <ul class="career-jumps">
+        <li><a href="#entrepreneurship">${escape(t.venturesTitle)}</a></li>
+        <li><a href="#professional-development">${escape(t.developmentTitle)}</a></li>
+      </ul>
       <ul class="experience-list">
         ${experience}
       </ul>
+    </section>
+    <section id="entrepreneurship" class="shell section" aria-labelledby="ventures-title">
+      <div class="section-heading">
+        <div><h2 id="ventures-title">${escape(t.venturesTitle)}</h2></div>
+        <p>${escape(t.venturesIntro)}</p>
+      </div>
+      <div class="venture-grid">${ventureCards}</div>
+    </section>
+    <section id="professional-development" class="shell section" aria-labelledby="development-title">
+      <div class="development-card">
+        <div><h2 id="development-title">${escape(t.developmentTitle)}</h2>
+          <p class="career-date">${escape(t.career[development.key].title)} · ${dates(development, tag)} · ${escape(locations[tag][development.city])}</p>
+        </div>
+        <div class="career-description">${careerParagraphs(t.career[development.key])}</div>
+      </div>
     </section>
     <section id="about" class="shell section" aria-labelledby="about-title">
       <div class="section-heading">
@@ -378,17 +454,20 @@ function renderResume(locale, origin) {
   const assets = `${prefix}assets/`;
   const pageTitle = `${cv.title} | ${name}`;
   const [summary, skills, experience, work, education, certification, research] = cv.sections;
-  const translatedJobs = t.jobs.slice();
-  translatedJobs.splice(jobs.findIndex(job => job.mode === 'campus'), 0, cv.campusRole);
-  const jobList = jobs.map((job, index) => {
-    const [position, description] = translatedJobs[index];
-    const geography = job.city ? ` · ${locations[tag][job.city]} · ${locations[tag][job.mode]}` : '';
-    return `<li class="cv-entry" data-cv-job>
-              <div class="cv-entry-heading"><h3>${escape(position)}</h3><span>${dates(job, tag)}</span></div>
-              <p class="cv-meta">${escape((job.resumeOrganization ?? job.organization) + geography)}</p>
-              <p>${escape(description)}</p>
+  const jobList = employers.map(employer => {
+    const singleRole = employer.roles.length === 1;
+    const role = t.career[employer.roles[0].key];
+    return `<li class="cv-entry" data-employer="${employer.id}">
+              <div class="cv-entry-heading"><h3>${escape(employer.organization)}</h3><span>${dates(employer, tag)}</span></div>
+              <p class="cv-meta">${escape(employerContext(employer, tag))}</p>
+              ${singleRole ? `<h4 class="cv-position">${escape(role.title)}</h4>${careerParagraphs(role)}` : renderRoleList(employer, locale, 'h4')}
             </li>`;
   }).join('\n');
+  const ventureList = ventures.map(venture => `<li class="cv-entry" data-venture="${venture.id}">
+              <div class="cv-entry-heading"><h3>${escape(venture.organization)}</h3><span>${dates(venture, tag)}</span></div>
+              <h4 class="cv-position">${escape(t.career[venture.key].title)}</h4>
+              ${careerParagraphs(t.career[venture.key])}
+            </li>`).join('\n');
   const projectList = projects.map((project, index) => `<li class="cv-entry">
               <h3><a href="${github}/${project.repo}">${escape(project.name)}</a></h3>
               <p>${escape(t.projects[index].summary)}</p>
@@ -448,7 +527,15 @@ function renderResume(locale, origin) {
           <dl class="cv-skills">${cv.skills.map(([label, body]) => `<div><dt>${escape(label)}</dt><dd>${escape(body)}</dd></div>`).join('')}</dl>
         </section>
         <section class="cv-section" id="proficiency"><h2>${escape(cv.proficiency)}</h2><p><strong>${escape(t.languagesTitle)}</strong> · ${escape(t.languagesText)}</p></section>
-        <section class="cv-section"><h2>${escape(experience)}</h2><ul class="cv-entries">${jobList}</ul></section>
+        <section class="cv-section" id="experience"><h2>${escape(experience)}</h2><ul class="cv-entries">${jobList}</ul></section>
+        <section class="cv-section" id="entrepreneurship"><h2>${escape(t.venturesTitle)}</h2><ul class="cv-entries">${ventureList}</ul></section>
+        <section class="cv-section" id="professional-development">
+          <h2>${escape(t.developmentTitle)}</h2>
+          <div class="cv-entry cv-development">
+            <div class="cv-entry-heading"><h3>${escape(t.career[development.key].title)}</h3><span>${dates(development, tag)} · ${escape(locations[tag][development.city])}</span></div>
+            ${careerParagraphs(t.career[development.key])}
+          </div>
+        </section>
       </div>
       <div class="cv-sheet cv-sheet-next">
         <section class="cv-section"><h2>${escape(work)}</h2><ul class="cv-entries">${projectList}</ul></section>
@@ -479,9 +566,8 @@ for (const locale of locales) {
   checkTranslation(resumeEn, locale.resume, `${locale.tag}.resume`);
   checkTranslation(interfaceCopy.en, interfaceCopy[locale.tag], `${locale.tag}.interface`);
 }
-if (en.projects.length !== projects.length || en.jobs.length !== jobsOnHome.length ||
-    resumeEn.certificates.length !== certificates.length) {
-  throw new Error('Localized project or experience entries are out of sync');
+if (en.projects.length !== projects.length || resumeEn.certificates.length !== certificates.length) {
+  throw new Error('Localized project or certificate entries are out of sync');
 }
 
 const origin = publicOrigin();

@@ -60,7 +60,6 @@
   --shadow: #593d3027;
 }
 html:lang(ja) { font-family: Inter, "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", system-ui, sans-serif; }
-html:lang(zh-CN) { font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
 
 *, *::after, *::before { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -238,7 +237,7 @@ section[id], #resume { scroll-margin-top: 8rem; }
   line-height: 1.55;
   text-transform: uppercase;
 }
-.eyebrow:lang(ja), .eyebrow:lang(zh-CN) { letter-spacing: .035em; }
+.eyebrow:lang(ja) { letter-spacing: .035em; }
 .hero-role { display: flex; align-items: center; gap: .75rem; }
 .hero-role::before {
   content: "";
@@ -382,7 +381,7 @@ section[id], #resume { scroll-margin-top: 8rem; }
   letter-spacing: -.077em;
   line-height: .99;
 }
-.portfolio-page h2:lang(ja), .portfolio-page h2:lang(zh-CN) { letter-spacing: -.022em; line-height: 1.17; }
+.portfolio-page h2:lang(ja) { letter-spacing: -.022em; line-height: 1.17; }
 .section-heading > p { color: var(--body); max-width: 34rem; padding-bottom: .15rem; text-wrap: pretty; }
 .project-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .46rem; margin: 0 0 1.13rem; }
 .project-filter {

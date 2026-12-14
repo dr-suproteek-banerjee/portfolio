@@ -1,27 +1,15 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import en from '../content/en.mjs';
 import ja from '../content/ja.mjs';
-import zh from '../content/zh-cn.mjs';
-import es from '../content/es.mjs';
-import de from '../content/de.mjs';
-import fr from '../content/fr.mjs';
 import resumeEn from '../content/resume/en.mjs';
 import resumeJa from '../content/resume/ja.mjs';
-import resumeZh from '../content/resume/zh-cn.mjs';
-import resumeEs from '../content/resume/es.mjs';
-import resumeDe from '../content/resume/de.mjs';
-import resumeFr from '../content/resume/fr.mjs';
 import { interfaceCopy } from '../content/interface.mjs';
 
 const root = new URL('../', import.meta.url);
 const out = new URL('dist/', root);
 const locales = [
-  { tag: 'en', path: '', label: 'English', copy: en, resume: resumeEn },
-  { tag: 'ja', path: 'ja/', label: '日本語', copy: ja, resume: resumeJa },
-  { tag: 'zh-CN', path: 'zh-cn/', label: '简体中文', copy: zh, resume: resumeZh },
-  { tag: 'es', path: 'es/', label: 'Español', copy: es, resume: resumeEs },
-  { tag: 'de', path: 'de/', label: 'Deutsch', copy: de, resume: resumeDe },
-  { tag: 'fr', path: 'fr/', label: 'Français', copy: fr, resume: resumeFr },
+  { tag: 'en', path: '', label: 'English', ogLocale: 'en_US', copy: en, resume: resumeEn },
+  { tag: 'ja', path: 'ja/', label: '日本語', ogLocale: 'ja_JP', copy: ja, resume: resumeJa },
 ];
 
 const name = 'Dr. Suproteek Banerjee';
@@ -57,12 +45,8 @@ const expertise = [
 const locations = {
   en: { chicago: 'Chicago, USA', tokyo: 'Tokyo, Japan', newYork: 'New York, USA', partTime: 'Part-time', remote: 'Remote', campus: 'Part-time, on-site' },
   ja: { chicago: '米国・シカゴ', tokyo: '日本・東京', newYork: '米国・ニューヨーク', partTime: 'パートタイム', remote: 'リモート', campus: 'パートタイム・出社' },
-  'zh-CN': { chicago: '美国芝加哥', tokyo: '日本东京', newYork: '美国纽约', partTime: '兼职', remote: '远程', campus: '兼职、现场办公' },
-  es: { chicago: 'Chicago, EE. UU.', tokyo: 'Tokio, Japón', newYork: 'Nueva York, EE. UU.', partTime: 'A tiempo parcial', remote: 'En remoto', campus: 'Presencial, a tiempo parcial' },
-  de: { chicago: 'Chicago, USA', tokyo: 'Tokio, Japan', newYork: 'New York, USA', partTime: 'Teilzeit', remote: 'Remote', campus: 'Teilzeit, vor Ort' },
-  fr: { chicago: 'Chicago, États-Unis', tokyo: 'Tokyo, Japon', newYork: 'New York, États-Unis', partTime: 'À temps partiel', remote: 'À distance', campus: 'À temps partiel, sur site' },
 };
-const present = { en: 'Present', ja: '現在', 'zh-CN': '至今', es: 'Actualidad', de: 'heute', fr: 'Aujourd’hui' };
+const present = { en: 'Present', ja: '現在' };
 const icons = {
   globe: '<i class="icon globe" aria-hidden="true"></i>',
   document: '<i class="icon document" aria-hidden="true"></i>',
@@ -220,7 +204,7 @@ function render(locale, origin) {
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escape(t.title)}">
   <meta property="og:description" content="${escape(t.description)}">
-  <meta property="og:locale" content="${({en:'en_US', ja:'ja_JP', 'zh-CN':'zh_CN', es:'es_ES', de:'de_DE', fr:'fr_FR'})[tag]}">
+  <meta property="og:locale" content="${locale.ogLocale}">
   ${origin ? `<meta property="og:url" content="${escape(page)}">
   <meta property="og:image" content="${escape(origin)}/assets/portrait.webp">
   <meta property="og:image:alt" content="${escape(t.portrait)}">

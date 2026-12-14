@@ -1,6 +1,6 @@
 # Dr. Suproteek Banerjee · Portfolio and résumé
 
-A static portfolio and web résumé in English, Japanese, Simplified Chinese, Spanish, German and French. English is the default. Every language has a shareable URL and a downloadable PDF generated from the corresponding web résumé. The language menu works without JavaScript. Visitors can read and download without an account.
+A static portfolio and web résumé in English and Japanese, with English as the default. Each résumé page links to the original PDF for that language. The language menu and PDF downloads work without JavaScript or an account.
 
 ## Local development
 
@@ -24,13 +24,4 @@ Set `PUBLIC_SITE_URL` to your production origin if you use a custom domain. The 
 - `content/` contains portfolio text shared with each résumé, including project, education, proficiency and experience copy.
 - `content/resume/` contains the additional résumé text for each language.
 - `scripts/build.mjs` defines the shared layout, project links and experience dates.
-- `public/resumes/` contains the generated print-ready PDFs used for the direct downloads.
-
-After editing résumé content, regenerate and commit the affected PDFs. Install the Japanese and Simplified Chinese Noto Sans CJK fonts, or equivalent system fonts, before printing. This optional process runs locally and is separate from the Vercel build.
-
-```sh
-npm install --no-save --package-lock=false playwright
-npx playwright install chromium
-npm run print:resumes
-npm run build
-```
+- `public/resumes/` contains the two original PDFs. To update a download, replace the corresponding file while keeping its filename.

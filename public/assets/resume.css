@@ -11,7 +11,7 @@
   line-height: 1;
   letter-spacing: -.065em;
 }
-.cv-hero h1:lang(ja), .cv-hero h1:lang(zh-CN) { letter-spacing: .025em; line-height: 1.14; }
+.cv-hero h1:lang(ja) { letter-spacing: .025em; line-height: 1.14; }
 .cv-language-nav {
   margin: 1.6rem 0 1.5rem;
   padding: .95rem 1.2rem;

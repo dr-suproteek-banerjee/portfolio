@@ -11,6 +11,7 @@ import resumeZh from '../content/resume/zh-cn.mjs';
 import resumeEs from '../content/resume/es.mjs';
 import resumeDe from '../content/resume/de.mjs';
 import resumeFr from '../content/resume/fr.mjs';
+import { interfaceCopy } from '../content/interface.mjs';
 
 const root = new URL('../', import.meta.url);
 const out = new URL('dist/', root);
@@ -45,6 +46,13 @@ const jobsOnHome = jobs.filter(job => job.mode !== 'campus');
 const certificates = [
   ['HackerRank', '2024–2026'], ['HackerRank', '2024'], ['University of Michigan', '2025'],
   ['Google', '2023'], ['Google', '2022'],
+];
+const expertise = [
+  { id: 'software', tools: ['Python', 'TypeScript', 'FastAPI', 'React'], target: 'projects', label: 0 },
+  { id: 'data', tools: ['PostgreSQL', 'scikit-learn', 'XGBoost', 'MLflow'], target: 'projects', label: 0 },
+  { id: 'cloud', tools: ['Docker', 'Redis', 'Celery', 'Vercel'], target: 'projects', label: 0 },
+  { id: 'security', tools: [], target: 'experience', label: 1 },
+  { id: 'quantum', tools: [], target: 'about', label: 2 },
 ];
 const locations = {
   en: { chicago: 'Chicago, USA', tokyo: 'Tokyo, Japan', newYork: 'New York, USA', partTime: 'Part-time', remote: 'Remote', campus: 'Part-time, on-site' },
@@ -125,6 +133,11 @@ function languagePicker(locale, prefix, resume = false) {
         </details>`;
 }
 
+function themeToggle(tag) {
+  const { appearance, dark, light } = interfaceCopy[tag];
+  return `<button class="theme-toggle" type="button" data-theme-toggle data-dark="${escape(dark)}" data-light="${escape(light)}" aria-label="${escape(appearance)}" aria-pressed="false" aria-describedby="theme-status" hidden><span class="theme-symbol" aria-hidden="true"></span><span class="sr-only" id="theme-status" data-theme-status></span></button>`;
+}
+
 function alternates(prefix, origin, suffix = '') {
   const target = origin ? `${escape(origin)}/` : prefix;
   return locales.map(other =>
@@ -134,23 +147,27 @@ function alternates(prefix, origin, suffix = '') {
 
 function projectArtwork(theme) {
   const artwork = {
-    ml: '<div class="art-window"><div class="art-toolbar"></div><div class="art-viz"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="art-lines"><b></b><b></b><b></b></div></div>',
-    civic: '<div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div><div class="civic-core"><b></b><b></b><b></b><b></b></div><div class="civic-satellite satellite-a"></div><div class="civic-satellite satellite-b"></div><div class="civic-satellite satellite-c"></div>',
-    career: '<div class="career-surface"><div class="career-person"></div><div class="art-lines"><b></b><b></b><b></b></div><div class="career-bars"><b></b><b></b><b></b></div></div><div class="career-match"></div>',
-    finance: '<div class="finance-grid"></div><div class="finance-bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="finance-line"></div>',
+    ml: '<div class="art-window"><div class="art-toolbar"></div><div class="art-viz"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="art-lines"><b></b><b></b><b></b></div></div><div class="art-ml-tile"><b></b><b></b><b></b><b></b></div>',
+    civic: '<div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div><div class="orbit orbit-middle"></div><div class="civic-core"><b></b><b></b><b></b><b></b></div><div class="civic-satellite satellite-a"></div><div class="civic-satellite satellite-b"></div><div class="civic-satellite satellite-c"></div>',
+    career: '<div class="career-surface"><div class="career-person"></div><div class="art-lines"><b></b><b></b><b></b></div><div class="career-bars"><b></b><b></b><b></b></div></div><div class="career-match"></div><div class="career-tile"></div>',
+    finance: '<div class="finance-grid"></div><div class="finance-bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="finance-tile"><b></b><b></b><b></b></div>',
   };
-  return `<div class="art art-${theme}" aria-hidden="true">${artwork[theme]}</div>`;
+  return `<div class="art art-${theme}" data-project-art aria-hidden="true"><div class="art-scene">${artwork[theme]}</div></div>`;
 }
 
 function render(locale, origin) {
   const { tag, path, copy: t } = locale;
+  const ui = interfaceCopy[tag];
   const prefix = path ? '../' : './';
   const assets = `${prefix}assets/`;
   const page = `${origin}/${path}`;
-  const nameMarkup = '<span>Dr. Suproteek</span> <span>Banerjee<span class="name-dot">.</span></span>';
+  const nameMarkup = '<span>Dr. Suproteek</span> <em>Banerjee<span class="name-dot" aria-hidden="true">.</span></em>';
+  const filters = projects.map((project, index) =>
+    `<button class="project-filter" type="button" data-filter="${project.theme}" aria-controls="project-grid" aria-pressed="false">${escape(t.projects[index].category)}</button>`
+  ).join('\n');
   const projectCards = projects.map((project, index) => {
     const { category, summary, detail } = t.projects[index];
-    return `<article class="project-card">
+    return `<article class="project-card" data-project="${project.theme}">
           ${projectArtwork(project.theme)}
           <div class="project-content">
             <p class="project-category">${escape(category)}</p>
@@ -161,27 +178,43 @@ function render(locale, origin) {
               <summary>${escape(t.details)}</summary>
               <p>${escape(detail)}</p>
             </details>
-            <a class="text-link" href="${github}/${project.repo}">${escape(t.code)} ${icons.external}<span class="sr-only"> (${escape(project.name)})</span></a>
+            <div class="project-actions">
+              <button class="button case-trigger" type="button" data-case-trigger aria-haspopup="dialog" aria-label="${escape(ui.study)} · ${escape(project.name)}" hidden>${escape(ui.study)}</button>
+              <a class="text-link" data-project-link href="${github}/${project.repo}">${escape(t.code)}<span class="sr-only"> (${escape(project.name)})</span></a>
+            </div>
           </div>
         </article>`;
   }).join('\n        ');
   const experience = jobsOnHome.map((job, index) => {
     const [position, description] = t.jobs[index];
     return `<li class="experience-row">
-          <div class="experience-meta">
-            <strong>${escape(job.organization)}</strong>
-            <span>${dates(job, tag)}</span>
-          </div>
-          <div><h3>${escape(position)}</h3><p>${escape(description)}</p></div>
+          <details class="career-record" name="career"${index === 0 ? ' open' : ''}>
+            <summary>
+              <span class="career-role"><strong>${escape(job.organization)}</strong><span>${escape(position)}</span></span>
+              <span class="career-date">${dates(job, tag)}</span>
+              <span class="career-indicator" aria-hidden="true"></span>
+            </summary>
+            <p>${escape(description)}</p>
+          </details>
         </li>`;
   }).join('\n        ');
+  const expertiseList = expertise.map(({ id, tools, target, label }, index) => `<li>
+          <details class="expertise-record" id="field-${id}" name="expertise"${index === 0 ? ' open' : ''}>
+            <summary>${escape(t.focus[index])}<span class="career-indicator" aria-hidden="true"></span></summary>
+            <div>
+              <p>${escape(ui.disciplines[index])}</p>
+              ${tools.length ? `<ul class="stack">${tools.map(tool => `<li>${escape(tool)}</li>`).join('')}</ul>` : ''}
+              <a class="text-link" href="#${target}">${escape(t.nav[label])}</a>
+            </div>
+          </details>
+        </li>`).join('\n');
 
   return `<!doctype html>
 <html lang="${tag}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d15">
+  <meta name="theme-color" content="#141210">
   <title>${escape(t.title)}</title>
   <meta name="description" content="${escape(t.description)}">
   <meta property="og:type" content="website">
@@ -194,10 +227,11 @@ function render(locale, origin) {
   <link rel="canonical" href="${escape(page)}">` : ''}
   ${alternates(prefix, origin)}
   <link rel="icon" type="image/png" href="${assets}icon.png">
+  <script src="${assets}appearance.js"></script>
   <link rel="stylesheet" href="${assets}styles.css">
   <script src="${assets}site.js" defer></script>
 </head>
-<body id="top">
+<body id="top" class="portfolio-page">
   <a class="skip" href="#main">${escape(t.skip)}</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -212,9 +246,11 @@ function render(locale, origin) {
       </nav>
       <div class="header-actions">
         ${languagePicker(locale, prefix)}
+        ${themeToggle(tag)}
         <a class="header-contact" href="#contact">${escape(t.contact)}</a>
       </div>
     </div>
+    <div class="reading-progress" data-progress aria-hidden="true"></div>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero shell" aria-labelledby="profile-name">
@@ -230,21 +266,31 @@ function render(locale, origin) {
       </div>
       <div class="portrait-wrap">
         <figure class="portrait">
-          <img src="${assets}portrait.webp" srcset="${assets}portrait-small.webp 480w, ${assets}portrait.webp 900w" sizes="(max-width: 760px) 90vw, 406px" width="900" height="900" fetchpriority="high" alt="${escape(t.portrait)}">
+          <img src="${assets}portrait.webp" srcset="${assets}portrait-small.webp 480w, ${assets}portrait.webp 900w" sizes="(max-width: 760px) 90vw, 515px" width="900" height="900" fetchpriority="high" alt="${escape(t.portrait)}">
         </figure>
       </div>
     </section>
     <div class="focus-wrap">
-      <ul class="shell focus-list" aria-label="${escape(t.focusLabel)}">${t.focus.map(topic => `<li><i aria-hidden="true"></i>${escape(topic)}</li>`).join('')}</ul>
+      <ul class="shell focus-list" aria-label="${escape(t.focusLabel)}">${t.focus.map((topic, index) => `<li><a href="#field-${expertise[index].id}" data-expertise-link><i aria-hidden="true"></i>${escape(topic)}</a></li>`).join('')}</ul>
     </div>
     <section id="projects" class="shell section projects" aria-labelledby="work-title">
       <div class="section-heading">
         <div><p class="eyebrow">${escape(t.workLabel)}</p><h2 id="work-title">${escape(t.workTitle)}</h2></div>
         <p>${escape(t.workIntro)}</p>
       </div>
-      <div class="project-grid">
+      <div class="project-filters" role="group" aria-label="${escape(ui.filters)}" data-project-filters hidden>
+        <button class="project-filter" type="button" data-filter="all" aria-controls="project-grid" aria-pressed="true">${escape(ui.all)}</button>
+        ${filters}
+      </div>
+      <div class="project-grid" id="project-grid">
         ${projectCards}
       </div>
+    </section>
+    <section id="expertise" class="shell section expertise" aria-labelledby="expertise-title">
+      <div><h2 id="expertise-title">${escape(ui.expertise)}</h2></div>
+      <ul class="expertise-list">
+        ${expertiseList}
+      </ul>
     </section>
     <section id="experience" class="shell section" aria-labelledby="experience-title">
       <div class="section-heading">
@@ -291,6 +337,27 @@ function render(locale, origin) {
       </div>
     </section>
   </main>
+  <dialog class="case-dialog" aria-labelledby="case-title" data-case-dialog>
+    <div class="case-shell">
+      <button class="case-close" type="button" data-case-close aria-label="${escape(ui.close)}" autofocus><span aria-hidden="true"></span></button>
+      <div class="case-art" data-case-art></div>
+      <div class="case-content">
+        <p class="project-category" data-case-category></p>
+        <h2 id="case-title" data-case-title></h2>
+        <p class="case-summary" data-case-summary></p>
+        <div data-case-stack></div>
+        <div class="case-detail">
+          <h3>${escape(t.details)}</h3>
+          <p data-case-detail></p>
+        </div>
+        <a class="button button-primary" data-case-code>${escape(t.code)}</a>
+      </div>
+      <div class="case-navigation">
+        <button class="button button-secondary" type="button" data-case-prev>${escape(ui.previous)}</button>
+        <button class="button button-secondary" type="button" data-case-next>${escape(ui.next)}</button>
+      </div>
+    </div>
+  </dialog>
   <footer class="site-footer">
     <div class="shell footer-inner">
       <span>© ${new Date().getUTCFullYear()} ${name}</span>
@@ -334,12 +401,13 @@ function renderResume(locale, origin) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d15">
+  <meta name="theme-color" content="#141210">
   <title>${escape(pageTitle)}</title>
   <meta name="description" content="${escape(cv.summary)}">
   ${origin ? `<link rel="canonical" href="${escape(origin)}/${path}resume/">` : ''}
   ${alternates(prefix, origin, 'resume/')}
   <link rel="icon" type="image/png" href="${assets}icon.png">
+  <script src="${assets}appearance.js"></script>
   <link rel="stylesheet" href="${assets}styles.css">
   <link rel="stylesheet" href="${assets}resume.css">
   <script src="${assets}site.js" defer></script>
@@ -352,7 +420,7 @@ function renderResume(locale, origin) {
         <span class="brand-mark" aria-hidden="true">SB</span><span class="brand-name">Suproteek Banerjee</span>
       </a>
       <a class="cv-home" href="${prefix}${path}">${escape(cv.portfolio)}</a>
-      <div class="header-actions">${languagePicker(locale, prefix, true)}</div>
+      <div class="header-actions">${languagePicker(locale, prefix, true)}${themeToggle(tag)}</div>
     </div>
   </header>
   <main class="shell resume-main" id="main" tabindex="-1">
@@ -408,6 +476,7 @@ function renderResume(locale, origin) {
 for (const locale of locales) {
   checkTranslation(en, locale.copy, locale.tag);
   checkTranslation(resumeEn, locale.resume, `${locale.tag}.resume`);
+  checkTranslation(interfaceCopy.en, interfaceCopy[locale.tag], `${locale.tag}.interface`);
 }
 if (en.projects.length !== projects.length || en.jobs.length !== jobsOnHome.length ||
     resumeEn.certificates.length !== certificates.length) {

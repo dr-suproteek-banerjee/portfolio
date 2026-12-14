@@ -1,0 +1,33 @@
+export default {
+  title: '简历', portfolio: '作品集', download: '下载 PDF',
+  formats: '简历语言', proficiency: '个人语言能力',
+  languageNote: '语言菜单用于切换简历页面和 PDF 的语言。提供译本不代表本人具备该语言的口语能力。',
+  sections: ['职业简介', '技术技能', '工作经历', '精选项目', '教育与荣誉', '专业认证', '独立研究'],
+  summary: '软件工程师，拥有应用人工智能与机器学习、全栈开发、数据工程、云基础设施和网络安全方面的实践经验。曾在 Google、Microsoft 和 Goldman Sachs 参与技术实习，从事数字取证，并以创始人身份主导产品研发。主要开发 REST API、微服务、数据管道和可复现的机器学习流程。独立研究方向为量子计算与后量子密码学。',
+  skills: [
+    ['编程', 'Python、JavaScript、TypeScript、Go、R、SQL'],
+    ['全栈开发', 'FastAPI、Node.js、React、Next.js、REST API、微服务'],
+    ['云计算与基础设施', 'Docker、Redis、Celery、分布式系统、云原生部署'],
+    ['机器学习与数据', 'PostgreSQL、scikit-learn、XGBoost、Optuna、MLflow、实时数据管道'],
+    ['网络安全', '事件响应、威胁和漏洞管理、数字取证、密码学'],
+    ['工具与实践', 'Git、IPFS、项目管理基础'],
+  ],
+  campusRole: ['技术专员', '在校园技术岗位使用 React 并提供技术支持。'],
+  certificates: [
+    '高级 SQL、问题求解、JavaScript、Node.js、Go、R 与 Python 基础',
+    '软件工程师认证与前端开发者认证（React）',
+    'Python 数据结构',
+    '项目管理基础',
+    'Python 速成课程',
+  ],
+  researchNote: '以下为 2026 年自行发布的预印本，主题涵盖量子计算与后量子密码学，均未经同行评审。',
+  papers: [
+    '以纠缠为基础的计算：超越量子电路的拓扑与同调框架',
+    '时间拓扑容错：量子纠错的同调框架',
+    'Chronoverse 机器：非线性时间量子计算的理论框架',
+    '面向非平衡量子计算的弗洛凯与时间晶体架构',
+    '面向抗错计算的量子纠缠拓扑',
+    '面向 NP 困难优化的量子启发式 DNA 计算框架',
+    '面向物联网的轻量级格密钥封装：可证明安全性与高效实现',
+  ],
+};

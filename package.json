@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "build": "node scripts/build.mjs" }
+  "scripts": { "build": "node scripts/build.mjs", "print:resumes": "npm run build && node scripts/print-resumes.mjs" }
 }

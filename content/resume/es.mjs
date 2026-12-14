@@ -1,0 +1,33 @@
+export default {
+  title: 'Currículum', portfolio: 'Portafolio', download: 'Descargar PDF',
+  formats: 'Idiomas del currículum', proficiency: 'Competencia lingüística personal',
+  languageNote: 'El menú cambia el idioma del currículum y del PDF. Las versiones traducidas no acreditan competencia oral.',
+  sections: ['Perfil profesional', 'Competencias técnicas', 'Experiencia profesional', 'Proyectos destacados', 'Formación y distinciones', 'Certificaciones', 'Investigación independiente'],
+  summary: 'Ingeniero de software con experiencia en IA aplicada, aprendizaje automático, desarrollo full stack, ingeniería de datos, infraestructura en la nube y ciberseguridad. He realizado prácticas técnicas en Google, Microsoft y Goldman Sachs, trabajado en informática forense y liderado el desarrollo de productos como fundador. Diseño API REST, microservicios, pipelines de datos y flujos reproducibles de aprendizaje automático. Mi investigación independiente se centra en la computación cuántica y la criptografía poscuántica.',
+  skills: [
+    ['Programación', 'Python, JavaScript, TypeScript, Go, R, SQL'],
+    ['Desarrollo full stack', 'FastAPI, Node.js, React, Next.js, API REST, microservicios'],
+    ['Nube e infraestructura', 'Docker, Redis, Celery, sistemas distribuidos, despliegue nativo en la nube'],
+    ['Aprendizaje automático y datos', 'PostgreSQL, scikit-learn, XGBoost, Optuna, MLflow, pipelines en tiempo real'],
+    ['Ciberseguridad', 'Respuesta a incidentes, gestión de amenazas y vulnerabilidades, informática forense, criptografía'],
+    ['Herramientas y prácticas', 'Git, IPFS, fundamentos de gestión de proyectos'],
+  ],
+  campusRole: ['Especialista técnico', 'Utilicé React y presté soporte técnico en el campus universitario.'],
+  certificates: [
+    'SQL avanzado, resolución de problemas, JavaScript, Node.js, Go, R y Python básico',
+    'Ingeniería de software y desarrollo frontend (React)',
+    'Estructuras de datos en Python',
+    'Fundamentos de la gestión de proyectos',
+    'Curso intensivo de Python',
+  ],
+  researchNote: 'Prepublicaciones difundidas de forma independiente en 2026, sin revisión por pares, sobre computación cuántica y criptografía poscuántica.',
+  papers: [
+    'Computación basada en el entrelazamiento: un marco topológico y homológico más allá de los circuitos cuánticos',
+    'Tolerancia a fallos temporal y topológica: un marco homológico para la corrección de errores cuánticos',
+    'La máquina Chronoverse: un marco teórico para la computación cuántica en tiempo no lineal',
+    'Arquitecturas de Floquet y de cristales de tiempo para la computación cuántica fuera del equilibrio',
+    'Topología del entrelazamiento cuántico para la computación resistente a errores',
+    'Marco de computación con ADN inspirado en lo cuántico para la optimización NP-difícil',
+    'Encapsulación ligera de claves basada en retículos para IoT: seguridad demostrable e implementación eficiente',
+  ],
+};

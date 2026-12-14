@@ -1,0 +1,33 @@
+export default {
+  title: 'CV', portfolio: 'Portfolio', download: 'Télécharger le PDF',
+  formats: 'Langues du CV', proficiency: 'Compétences linguistiques personnelles',
+  languageNote: 'Le menu change la langue du CV et du PDF. Les traductions ne renseignent pas sur la maîtrise orale de ces langues.',
+  sections: ['Profil professionnel', 'Compétences techniques', 'Expérience professionnelle', 'Projets sélectionnés', 'Formation et distinctions', 'Certifications', 'Recherche indépendante'],
+  summary: 'Ingénieur logiciel expérimenté en IA appliquée, apprentissage automatique, développement full stack, ingénierie des données, infrastructure cloud et cybersécurité. Mon parcours comprend des stages techniques chez Google, Microsoft et Goldman Sachs, des travaux d’investigation numérique et le pilotage technique de produits que j’ai créés. Je développe des API REST, des microservices, des pipelines de données et des processus d’apprentissage automatique reproductibles. Mes recherches indépendantes portent sur l’informatique quantique et la cryptographie post-quantique.',
+  skills: [
+    ['Programmation', 'Python, JavaScript, TypeScript, Go, R, SQL'],
+    ['Développement full stack', 'FastAPI, Node.js, React, Next.js, API REST, microservices'],
+    ['Cloud et infrastructure', 'Docker, Redis, Celery, systèmes distribués, déploiement natif dans le cloud'],
+    ['Apprentissage automatique et données', 'PostgreSQL, scikit-learn, XGBoost, Optuna, MLflow, pipelines de données en temps réel'],
+    ['Cybersécurité', 'Réponse aux incidents, gestion des menaces et vulnérabilités, investigation numérique, cryptographie'],
+    ['Outils et méthodes', 'Git, IPFS, bases de la gestion de projet'],
+  ],
+  campusRole: ['Spécialiste technique', 'J’ai utilisé React et assuré le support technique sur le campus universitaire.'],
+  certificates: [
+    'SQL avancé, résolution de problèmes, JavaScript, Node.js, Go, R et bases de Python',
+    'Ingénierie logicielle et développement frontend (React)',
+    'Structures de données en Python',
+    'Fondamentaux de la gestion de projet',
+    'Initiation intensive à Python',
+  ],
+  researchNote: 'Prépublications diffusées en 2026 de manière indépendante et sans évaluation par les pairs, sur l’informatique quantique et la cryptographie post-quantique.',
+  papers: [
+    'Calcul fondé sur l’intrication : un cadre topologique et homologique au-delà des circuits quantiques',
+    'Tolérance aux pannes temporelle et topologique : un cadre homologique pour la correction des erreurs quantiques',
+    'La machine Chronoverse : un cadre théorique pour le calcul quantique en temps non linéaire',
+    'Architectures de Floquet et à cristaux temporels pour le calcul quantique hors équilibre',
+    'Topologie de l’intrication quantique pour un calcul résilient aux erreurs',
+    'Cadre de calcul à ADN d’inspiration quantique pour l’optimisation NP-difficile',
+    'Encapsulation légère de clés sur les réseaux euclidiens pour l’IoT : sécurité prouvable et mise en œuvre efficace',
+  ],
+};

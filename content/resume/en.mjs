@@ -1,0 +1,33 @@
+export default {
+  title: 'Résumé', portfolio: 'Portfolio', download: 'Download PDF',
+  formats: 'Résumé languages', proficiency: 'Personal language proficiency',
+  languageNote: 'The language menu changes the résumé and PDF. It does not indicate spoken proficiency.',
+  sections: ['Professional summary', 'Technical skills', 'Professional experience', 'Selected projects', 'Education & honours', 'Certifications', 'Independent research'],
+  summary: 'Software engineer with experience in applied AI and machine learning, full-stack development, data engineering, cloud infrastructure and cybersecurity. My background includes engineering internships at Google, Microsoft and Goldman Sachs, digital forensics, and technical leadership on founder-led products. I build REST APIs, microservices, data pipelines and reproducible ML workflows. My independent research focuses on quantum computing and post-quantum cryptography.',
+  skills: [
+    ['Programming', 'Python, JavaScript, TypeScript, Go, R, SQL'],
+    ['Full-stack development', 'FastAPI, Node.js, React, Next.js, REST APIs, microservices'],
+    ['Cloud & infrastructure', 'Docker, Redis, Celery, distributed systems, cloud-native deployments'],
+    ['Machine learning & data', 'PostgreSQL, scikit-learn, XGBoost, Optuna, MLflow, real-time pipelines'],
+    ['Cybersecurity', 'Incident response, threat and vulnerability management, digital forensics, cryptography'],
+    ['Tools & practices', 'Git, IPFS, project management fundamentals'],
+  ],
+  campusRole: ['Technical Specialist', 'Used React and provided technical support in a campus technology role.'],
+  certificates: [
+    'Advanced SQL, Problem Solving, JavaScript, Node.js, Go, R and Basic Python',
+    'Software Engineer and Frontend Developer (React)',
+    'Python Data Structures',
+    'Fundamentals of Project Management',
+    'Crash Course on Python',
+  ],
+  researchNote: 'Self-published, non-peer-reviewed preprints, 2026. Topics cover quantum computing and post-quantum cryptography.',
+  papers: [
+    'Entanglement-Native Computation: A Topological and Homological Framework Beyond Quantum Circuits',
+    'Temporal-Topological Fault Tolerance: A Homological Framework for Quantum Error Correction',
+    'The Chronoverse Machine: A Theoretical Framework for Nonlinear-Time Quantum Computation',
+    'Floquet and Time-Crystalline Architectures for Non-Equilibrium Quantum Computation',
+    'Quantum Entanglement Topology for Error-Resilient Computation',
+    'Quantum-Inspired DNA Computing Framework for NP-Hard Optimization',
+    'Lightweight Lattice-Based Key Encapsulation for IoT: Provable Security and Efficient Implementation',
+  ],
+};
